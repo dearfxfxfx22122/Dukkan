@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Domain.Models.OrderModel;
-
+using System.ComponentModel.DataAnnotations.Schema;
 namespace Domain.Models.ProductModel
 {
     public class Product: BaseClass
@@ -14,7 +14,8 @@ namespace Domain.Models.ProductModel
 
 
 
-
+        
+        [ForeignKey("Category")]
         public int CategoryId { get; set; }  //FK
         public Category Category { get; set; }
 

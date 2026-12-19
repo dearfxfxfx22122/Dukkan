@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Domain.Models.Users;
 using Domain.Models.PaymentModel;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Domain.Models.OrderModel
 {
@@ -11,7 +12,7 @@ namespace Domain.Models.OrderModel
         public DateTime OrderDate { get; set; }
         public decimal TotalAmount { get; set; }
 
-
+        [ForeignKey("Customer")]
         public int CustomerId { get; set; } //FK
 
         public Customer Customer { get; set; }
