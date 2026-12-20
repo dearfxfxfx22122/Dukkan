@@ -10,21 +10,20 @@ namespace Domain.Models.OrderModel
     public class Order : BaseClass
     {
         public DateTime OrderDate { get; set; }
+
+        public string OrderStatus { get; set; }
+
         public decimal TotalAmount { get; set; }
 
-        [ForeignKey("Customer")]
-        public int CustomerId { get; set; } //FK
+        [ForeignKey("CustomerId")]
+        public Customer customer { get; set; }
+        public int CustomerId { get; set; }
 
-        public Customer Customer { get; set; }
+        public Payment Payment { get; set; }
 
-
-
-
-        // 1 Order can have many OrderItems
         public ICollection<OrderItem> OrderItems { get; set; } = new HashSet<OrderItem>();
 
-        // 1 Order can have one Payment
-        public Payment Payment { get; set; }
+
 
     }
 }

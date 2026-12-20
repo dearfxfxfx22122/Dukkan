@@ -8,19 +8,16 @@ namespace Domain.Models.OrderModel
 {
     public class OrderItem:BaseClass
     {
-     
         public int Quantity { get; set; }
+
         public decimal UnitPrice { get; set; }
 
-
-
-        [ForeignKey("Order")]
-        public int OrderId { get; set; } //FK
+        [ForeignKey("OrderId")]
         public Order Order { get; set; }
+        public int OrderId { get; set; }
 
-
-        [ForeignKey("Product")]
-        public int ProductId { get; set; } //FK
+        [ForeignKey("ProductId")]
         public Product Product { get; set; }
+        public int ProductId { get; set; }
     }
 }
